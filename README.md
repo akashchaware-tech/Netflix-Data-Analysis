@@ -2,7 +2,13 @@
 
 ## Project Overview
 
-This project focuses on analyzing Netflix Movies and TV Shows data using Python. It covers five major stages: Data Cleaning, Exploratory Data Analysis (EDA), Recommendation System Development, Trend Prediction Analysis, and Machine Learning Classification.
+This project focuses on analyzing Netflix Movies and TV Shows data using Python. It covers six major stages: Data Cleaning, Exploratory Data Analysis (EDA), Recommendation System Development, Trend Prediction Analysis, Machine Learning Classification, and Business Insights Dashboard Development.
+
+## Live Dashboard
+
+**[Open Netflix Business Insights Dashboard](https://netflix-data-analysis-bmzh7devfuppl33f3ari8n.streamlit.app/)**
+
+Explore Netflix content trends, country-wise distribution, genres, ratings, movie duration predictions, and business insights through an interactive Streamlit dashboard.
 
 ## Tasks Completed
 
@@ -140,6 +146,39 @@ Random Forest achieved the higher accuracy of 76.11%.
 
 *Note: The classification model performs better at identifying Movies than TV Shows.*
 
+### Task 6: Business Insights Dashboard
+
+Developed an interactive Netflix Business Insights Dashboard using Streamlit and Python.
+
+#### Dashboard Features
+
+- Interactive dashboard with content-type filters.
+- KPI cards showing total titles, Movies, TV Shows, and countries.
+- Content trends visualization.
+- Movie vs TV Show distribution.
+- Top 10 countries analysis.
+- Top 10 genres analysis.
+- Content ratings distribution.
+- Movie duration prediction using a trained Machine Learning regression model.
+- Business insights and recommendations based on dataset analysis.
+
+#### Movie Duration Prediction
+
+Developed a regression model to estimate movie duration using selected input features.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Mean Absolute Error (MAE) | 15.95 minutes |
+| R² Score | 0.34 |
+
+The model provides estimated movie durations based on selected inputs. Its predictive performance is moderate and should be interpreted with this limitation in mind.
+
+#### Live Deployment
+
+The dashboard is deployed using Streamlit Community Cloud.
+
+**[Launch Live Dashboard](https://netflix-data-analysis-bmzh7devfuppl33f3ari8n.streamlit.app/)**
+
 ## Technologies Used
 
 - Python
@@ -148,12 +187,15 @@ Random Forest achieved the higher accuracy of 76.11%.
 - Matplotlib
 - Seaborn
 - Scikit-learn
+- Streamlit
+- Joblib
 - Jupyter Notebook
 - TF-IDF Vectorization
 - Cosine Similarity
 - Linear Regression
 - Decision Tree Classifier
 - Random Forest Classifier
+- Regression Modeling
 - One-Hot Encoding
 - Mean Absolute Error (MAE)
 - Accuracy, Precision, Recall, and F1-score
@@ -164,17 +206,6 @@ Random Forest achieved the higher accuracy of 76.11%.
 Netflix_Project/
 │
 ├── screenshots/
-│   ├── 01_Dataset_Processing.png
-│   ├── 02_Stranger_Things_Recommendations.png
-│   ├── 03_Umbrella_Academy_Recommendations.png
-│   ├── 04_Task4_Historical_Trend.png
-│   ├── 05_Task4_Actual_vs_Predicted.png
-│   ├── 06_Task4_Model_Comparison.png
-│   ├── 07_Task4_Future_Trend.png
-│   ├── 08_Task5_Model_Accuracy.png
-│   ├── 09_Task5_Confusion_Matrix.png
-│   ├── 10_Task5_Model_Comparison.png
-│   └── 11_Task5_Classification_Report.png
 │
 ├── Task_1_Data_Cleaning/
 │
@@ -189,6 +220,14 @@ Netflix_Project/
 ├── Task_5_Machine_Learning_Classification/
 │   └── Netflix_Classification_Model.ipynb
 │
+├── Task_6_Business_Insights_Dashboard/
+│   ├── app.py
+│   ├── Netflix_Business_Insights.ipynb
+│   └── models/
+│       ├── model_features.pkl
+│       └── movie_duration_model.pkl
+│
+├── requirements.txt
 └── README.md
 ```
 
@@ -213,6 +252,7 @@ For Task 3, four duplicate records were removed, resulting in 8,803 records.
 - The highest yearly release count in the dataset was recorded in 2018, with 1,147 titles.
 - The recent-period forecasting model performed better than the first Linear Regression model.
 - Random Forest achieved 76.11% accuracy in the revised classification task.
+- The movie duration prediction model achieved an MAE of 15.95 minutes.
 
 ## Recommendation System Methodology
 
@@ -267,13 +307,14 @@ The genre feature was removed after identifying a direct relationship between TV
 - The dataset contains release-year information only up to 2021, so future predictions are estimates.
 - Linear Regression may not capture sudden changes in content release patterns.
 - The classification model performs less effectively on TV Shows than Movies.
-- Classification results depend on the selected features and dataset.
+- Movie duration predictions are estimates and have limited predictive accuracy.
+- Classification and prediction results depend on the selected features and dataset.
 
 ## Conclusion
 
-This project demonstrates a practical Data Science workflow using Python, starting from data cleaning and exploratory analysis to recommendation systems, trend prediction, and machine learning classification.
+This project demonstrates a practical Data Science workflow using Python, starting from data cleaning and exploratory analysis to recommendation systems, trend prediction, machine learning classification, and an interactive business insights dashboard.
 
-It provides hands-on experience in data preprocessing, visualization, feature engineering, text vectorization, similarity analysis, predictive modeling, classification, and model evaluation.
+It provides hands-on experience in data preprocessing, visualization, feature engineering, text vectorization, similarity analysis, predictive modeling, classification, model evaluation, and dashboard development.
 
 ## Author
 
