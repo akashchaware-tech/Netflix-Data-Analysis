@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project focuses on analyzing Netflix Movies and TV Shows data using Python. It covers four major stages: Data Cleaning, Exploratory Data Analysis (EDA), Recommendation System Development, and Trend Prediction Analysis.
+This project focuses on analyzing Netflix Movies and TV Shows data using Python. It covers five major stages: Data Cleaning, Exploratory Data Analysis (EDA), Recommendation System Development, Trend Prediction Analysis, and Machine Learning Classification.
 
 ## Tasks Completed
 
@@ -72,18 +72,14 @@ This project focuses on analyzing Netflix Movies and TV Shows data using Python.
 
 #### Model Evaluation
 
-Two Linear Regression models were trained and compared using the same testing period (2017–2021).
-
 | Model | Training Period | MAE |
 |---|---|---:|
 | Model 1 | 2000–2016 | 380.04 |
 | Model 2 | 2010–2016 | 255.14 |
 
-Model 2 achieved a 32.86% lower MAE compared to Model 1.
+Model 2 achieved a 32.86% lower MAE than Model 1 on the same testing period.
 
 #### Future Content Predictions
-
-The final model was trained using historical data from 2010–2021.
 
 | Year | Predicted Titles |
 |---|---:|
@@ -93,9 +89,56 @@ The final model was trained using historical data from 2010–2021.
 | 2025 | 1,404 |
 | 2026 | 1,486 |
 
-The model estimated a 28.44% increase in content between 2022 and 2026.
+The model estimated a 28.44% increase between 2022 and 2026.
 
 *Note: These values are model-generated estimates, not actual Netflix release figures.*
+
+### Task 5: Machine Learning Classification Model
+
+- Prepared Netflix data for classification.
+- Selected release year, rating, and country as model features.
+- Converted categorical values into numerical values using One-Hot Encoding.
+- Split the dataset into 80% training data and 20% testing data.
+- Developed Decision Tree and Random Forest classification models.
+- Identified and removed the genre feature to avoid feature leakage.
+- Evaluated models using Accuracy, Precision, Recall, and F1-score.
+- Compared both classification models using a confusion matrix.
+
+#### Feature Leakage Check
+
+Initially, the `listed_in` (genre) column was included in model training.
+
+Further analysis showed:
+- 2,571 TV Shows contained the word "TV" in their genre labels.
+- No Movies contained this label.
+
+The genre feature was removed to prevent the model from using this shortcut.
+
+#### Revised Model Performance
+
+| Classification Model | Accuracy |
+|---|---:|
+| Decision Tree | 75.54% |
+| Random Forest | 76.11% |
+
+Random Forest achieved the higher accuracy of 76.11%.
+
+#### Random Forest Classification Results
+
+| Metric | Movie | TV Show |
+|---|---:|---:|
+| Precision | 0.81 | 0.62 |
+| Recall | 0.86 | 0.54 |
+| F1-score | 0.83 | 0.58 |
+
+#### Confusion Matrix Results
+
+| Actual vs Predicted | Predicted Movie | Predicted TV Show |
+|---|---:|---:|
+| Actual Movie | 1,052 | 175 |
+| Actual TV Show | 246 | 289 |
+
+*Note: The classification model performs better at identifying Movies than TV Shows.*
 
 ## Technologies Used
 
@@ -109,7 +152,11 @@ The model estimated a 28.44% increase in content between 2022 and 2026.
 - TF-IDF Vectorization
 - Cosine Similarity
 - Linear Regression
+- Decision Tree Classifier
+- Random Forest Classifier
+- One-Hot Encoding
 - Mean Absolute Error (MAE)
+- Accuracy, Precision, Recall, and F1-score
 
 ## Project Structure
 
@@ -123,7 +170,11 @@ Netflix_Project/
 │   ├── 04_Task4_Historical_Trend.png
 │   ├── 05_Task4_Actual_vs_Predicted.png
 │   ├── 06_Task4_Model_Comparison.png
-│   └── 07_Task4_Future_Trend.png
+│   ├── 07_Task4_Future_Trend.png
+│   ├── 08_Task5_Model_Accuracy.png
+│   ├── 09_Task5_Confusion_Matrix.png
+│   ├── 10_Task5_Model_Comparison.png
+│   └── 11_Task5_Classification_Report.png
 │
 ├── Task_1_Data_Cleaning/
 │
@@ -135,6 +186,9 @@ Netflix_Project/
 ├── Task_4_Trend_Prediction_Analysis/
 │   └── Netflix_Trend_Prediction.ipynb
 │
+├── Task_5_Machine_Learning_Classification/
+│   └── Netflix_Classification_Model.ipynb
+│
 └── README.md
 ```
 
@@ -142,29 +196,23 @@ Netflix_Project/
 
 The project uses the Netflix Movies and TV Shows dataset containing 8,807 records and 12 columns.
 
-The cleaned dataset was reused in the recommendation system and trend prediction analysis.
-
-For Task 3:
-- Original records: 8,807
-- Duplicate records removed: 4
-- Records after cleaning: 8,803
-
-For Task 4:
-- Original dataset records: 8,807
-- Available release years: 74
-- Historical analysis focused on release-year content counts.
-- Latest release year available in the dataset: 2021.
-
-## Key Findings
-
 - Total titles: 8,807
 - Movies: 6,131
 - TV Shows: 2,676
-- Average movie duration: 99.56 minutes
-- Average TV Show seasons: 1.76
-- Top content-producing country: United States
+- Original columns: 12
+
+The cleaned dataset was reused across multiple project tasks.
+
+For Task 3, four duplicate records were removed, resulting in 8,803 records.
+
+## Key Findings
+
+- Netflix Movies represent the larger share of the dataset.
+- United States is the top content-producing country.
 - India ranks second in content production.
 - The highest yearly release count in the dataset was recorded in 2018, with 1,147 titles.
+- The recent-period forecasting model performed better than the first Linear Regression model.
+- Random Forest achieved 76.11% accuracy in the revised classification task.
 
 ## Recommendation System Methodology
 
@@ -190,7 +238,25 @@ Linear Regression was used to identify historical patterns and estimate future c
 
 ### Model Evaluation
 
-Mean Absolute Error (MAE) was used to compare the prediction performance of the two models on the same testing period.
+Mean Absolute Error (MAE) was used to compare the performance of two forecasting models on the same testing period.
+
+## Machine Learning Classification Methodology
+
+### Feature Selection
+
+Release year, rating, and country were selected as features to classify Netflix content into Movies and TV Shows.
+
+### Model Training
+
+Decision Tree and Random Forest classification algorithms were trained using an 80/20 training-testing split.
+
+### Model Evaluation
+
+Accuracy, Precision, Recall, F1-score, and Confusion Matrix were used to evaluate and compare the classification models.
+
+### Feature Leakage Prevention
+
+The genre feature was removed after identifying a direct relationship between TV-related genre labels and the target category.
 
 ## Limitations
 
@@ -198,14 +264,16 @@ Mean Absolute Error (MAE) was used to compare the prediction performance of the 
 - User viewing history and personal preferences are not considered.
 - Similarity scores do not represent recommendation accuracy.
 - Trend predictions depend on historical release-year patterns.
-- The dataset contains release-year information only up to 2021, so future predictions are estimates rather than actual Netflix data.
+- The dataset contains release-year information only up to 2021, so future predictions are estimates.
 - Linear Regression may not capture sudden changes in content release patterns.
+- The classification model performs less effectively on TV Shows than Movies.
+- Classification results depend on the selected features and dataset.
 
 ## Conclusion
 
-This project demonstrates a practical Data Science workflow using Python, starting from data cleaning and exploratory analysis to building recommendation and forecasting models.
+This project demonstrates a practical Data Science workflow using Python, starting from data cleaning and exploratory analysis to recommendation systems, trend prediction, and machine learning classification.
 
-It provides hands-on experience in data preprocessing, data visualization, feature engineering, text vectorization, similarity analysis, predictive modeling, and model evaluation.
+It provides hands-on experience in data preprocessing, visualization, feature engineering, text vectorization, similarity analysis, predictive modeling, classification, and model evaluation.
 
 ## Author
 
