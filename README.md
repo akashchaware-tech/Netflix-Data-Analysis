@@ -2,11 +2,12 @@
 
 ## Project Overview
 
-This project focuses on analyzing Netflix Movies and TV Shows data using Python. It includes three major stages: Data Cleaning, Exploratory Data Analysis (EDA), and Recommendation System Development.
+This project focuses on analyzing Netflix Movies and TV Shows data using Python. It covers three major stages: Data Cleaning, Exploratory Data Analysis (EDA), and Content-Based Recommendation System Development.
 
 ## Tasks Completed
 
 ### Task 1: Data Cleaning and Preprocessing
+
 - Handled missing values.
 - Checked duplicate records.
 - Corrected inconsistent data.
@@ -14,6 +15,7 @@ This project focuses on analyzing Netflix Movies and TV Shows data using Python.
 - Exported the cleaned dataset.
 
 ### Task 2: Exploratory Data Analysis (EDA)
+
 - Analyzed Movies vs TV Shows.
 - Explored release-year trends.
 - Analyzed country-wise content distribution.
@@ -22,10 +24,11 @@ This project focuses on analyzing Netflix Movies and TV Shows data using Python.
 - Visualized Netflix content added by year.
 
 ### Task 3: Netflix Recommendation System
+
 - Developed a Content-Based Recommendation System.
 - Prepared the cleaned Netflix dataset.
 - Handled duplicate records using title, type, and release year.
-- Combined important features such as type, genres, director, cast, country, and description.
+- Combined important content features such as type, genres, and descriptions.
 - Applied TF-IDF Vectorization.
 - Used Cosine Similarity to find similar titles.
 - Generated top 5 recommendations for selected movies and TV shows.
@@ -72,6 +75,11 @@ This project focuses on analyzing Netflix Movies and TV Shows data using Python.
 ```text
 Netflix-Data-Analysis/
 │
+├── screenshots/
+│   ├── 01_Dataset_Processing.png
+│   ├── 02_Stranger_Things_Recommendations.png
+│   └── 03_Umbrella_Academy_Recommendations.png
+│
 ├── Task_1_Data_Cleaning/
 │
 ├── Task_2_EDA/
@@ -84,11 +92,16 @@ Netflix-Data-Analysis/
 
 ## Dataset
 
-Netflix Movies and TV Shows dataset containing 8,807 records and 12 columns.
+The project uses the Netflix Movies and TV Shows dataset containing 8,807 records and 12 columns.
 
 The cleaned dataset was reused for the recommendation system.
 
-For Task 3, 4 duplicate records were removed based on title, type, and release year, resulting in 8,803 records.
+For Task 3:
+- Original records: 8,807
+- Duplicate records removed: 4
+- Records after cleaning: 8,803
+
+Duplicate records were identified using title, type, and release year.
 
 ## Key Findings
 
@@ -117,13 +130,14 @@ The recommendation model gives additional importance to genres to improve the re
 - Recommendations are based on available content features.
 - User viewing history and personal preferences are not considered.
 - Similarity scores do not represent prediction accuracy.
+- The system uses content-based filtering rather than collaborative filtering.
 
 ## Conclusion
 
-This project demonstrates a complete beginner-level data science workflow using Python, starting from data cleaning and exploratory analysis to building a content-based recommendation system.
+This project demonstrates a practical Data Science workflow using Python, starting from data cleaning and exploratory analysis to developing a content-based recommendation system.
 
-It provides practical experience in data preprocessing, visualization, text vectorization, and similarity-based recommendations.
+It provides hands-on experience in data preprocessing, data visualization, text vectorization, and similarity-based recommendations.
 
 ## Author
 
-Akash Chaware
+**Akash Chaware**
